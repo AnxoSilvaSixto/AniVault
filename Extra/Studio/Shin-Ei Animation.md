@@ -1,6 +1,6 @@
 ---
 Foundation: 1976-09-09
-Cover: https://cdn.myanimelist.net/s/common/company_logos/b197b47f-10f6-4310-a99b-d11e51663d62_600x600_i
+Cover: https://cdn.myanimelist.net/s/common/company_logos/6c00b898-b342-41e4-895d-5cfe7c0e624c_600x600_i
 MAL: https://myanimelist.net/anime/producer/247
 ---
 >[!tip] Information

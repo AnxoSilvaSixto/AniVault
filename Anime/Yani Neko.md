@@ -21,4 +21,4 @@ MAL: https://myanimelist.net/anime/63403
 Rating: 8
 ---
 >[!summary] Synopsis
-> Yani is a catgirl with a seriously bad smoking habit. She smokes so much that her apartment smells like ash and is littered with cigarette butts—and plenty of other trash! Every time she tries to quit, she becomes weak to the cravings and gives in almost instantly. Will she ever get her life together, or is she doomed to live as a chainsmoking slob forever?
+> The life of a catgirl named Yaniko "Yani Neko" Satou revolves solely around one thing: cigarettes. Due to her severe smoking addiction that causes extreme withdrawal symptoms, she struggles to lead a normal life. Even worse, she lives in a run-down apartment, is constantly low on funds, and even the most basic daily activities are a hurdle for her. Although her best attempts to stop smoking have not worked despite the many interventions from the people close to her, Yani Neko swears to quit one day—but her ambitious goal seems to drift further out of reach with every cigarette.

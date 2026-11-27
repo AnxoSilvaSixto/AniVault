@@ -20,7 +20,7 @@ Prequels:
   - "[[Cyberpunk Edgerunners]]"
 ---
 >[!summary] Synopsis
-> Sequel to  Cyberpunk: Edgerunners.
+> Cyberpunk: Edgerunners 2 pulls you back into Night City, where lives become entangled to the extreme. Weak, a washed-up cyberpunk legend, is now forced to live without chrome as he searches for a sense of purpose in a world that’s passed him by. Meanwhile, the deadly nomad D sets out on a path to revenge that brings him close to corpo secrets never meant to be found. Across this ten-episode standalone series, uncover a story of family, obsession, legacy — and how your lens reflects the stories of the people around you.
 <div class="media-grid">
 	<div class="media-column prequels">
 		<h4>Prequels</h4>

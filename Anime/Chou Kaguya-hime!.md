@@ -16,7 +16,7 @@ Themes:
   - "[[Music]]"
   - "[[Mythology]]"
 Demographic: []
-Cover: https://cdn.myanimelist.net/images/anime/1758/153953l.jpg
+Cover: https://cdn.myanimelist.net/images/anime/1951/160671l.jpg
 MAL: https://myanimelist.net/anime/62896
 Rating: 8
 ---
