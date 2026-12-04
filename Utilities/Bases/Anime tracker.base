@@ -31,7 +31,7 @@ views:
       - Rating
     sort:
       - property: Rating
-        direction: DESC
+        direction: ASC
     image: note.Cover
   - type: table
     name: Searcher
