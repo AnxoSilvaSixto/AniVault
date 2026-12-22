@@ -23,11 +23,11 @@ AniVault is a local-first Obsidian vault for tracking watched anime. Every entry
 
 ## 📊 Collection Stats
 
-> Snapshot as of `2026-12-04`. Live counts: open `Utilities/Bases/Anime tracker.base` or run `vault-inspector`.
+> Snapshot as of `2026-12-23`. Live counts: open `Utilities/Bases/Anime tracker.base` or run `vault-inspector`.
 
 | Category | Count | Notes |
 |----------|-------|-------|
-| **Anime Notes** | **376** | standalone + 60 series subfolders in `Anime/` |
+| **Anime Notes** | **377** | standalone + 60 series subfolders in `Anime/` |
 | **Reference Pages** | **184** | `Extra/` total |
 | — Studios | 91 | `Extra/Studio/` |
 | — Themes | 52 | `Extra/Themes/` |
@@ -47,13 +47,13 @@ Needs Obsidian ≥ `1.14.0`, Git, [Baseline theme](https://github.com/aaaaalexis
 
 **2. Enable:** `Settings → Community plugins → Enable` all 6 above. Then `Appearance → CSS snippets → Enable` `media-grid`, `obsidian-icons`, `text-centered`.
 
-**3. Verify:** open `Utilities/Bases/Anime tracker.base` and `Homepage.canvas` — you should see 376 entries and 3 charts. Run `python ..\bs\Utilities\Scripts\validate_vault.py` (tooling lives outside the vault).
+**3. Verify:** open `Utilities/Bases/Anime tracker.base` and `Homepage.canvas` — you should see 377 entries and 3 charts. Run `python ..\bs\Utilities\Scripts\validate_vault.py` (tooling lives outside the vault).
 
 ## 🏗️ Structure
 
 ```
 AniVault/
-├── Anime/                 # 376 notes — flat files + 60 series folders
+├── Anime/                 # 377 notes — flat files + 60 series folders
 ├── Extra/                 # 184 reference pages
 │   ├── Demographic/       # 5
 │   ├── Genre/             # 21
@@ -112,7 +112,7 @@ Example: `Anime/Ansatsu Kyoushitsu/Ansatsu Kyoushitsu 2nd Season.md`.
 
 ## 🗃️ Views
 
-Bases (`Utilities/Bases/`, no Dataview needed): `Anime tracker.base` is the main table — filter/sort all 376 entries (`Full list`, `Hall of Fame`, `Top`, `Searcher`). Six dimension bases mirror `Extra/` folders.
+Bases (`Utilities/Bases/`, no Dataview needed): `Anime tracker.base` is the main table — filter/sort all 377 entries (`Full list`, `Hall of Fame`, `Top`, `Searcher`). Six dimension bases mirror `Extra/` folders.
 
 Graphs (`Utilities/Graphs/`, DataviewJS + Charts): `Genres.md`, `Themes.md`, `Studio.md` (doughnuts) + `Rating Distribution.md` (bar+curve). All query `dv.pages('"Anime"')` — never `'"Anime/"'`. First three are embedded in `Homepage.canvas`.
 
@@ -126,4 +126,4 @@ Stats are auto-maintained: run `python ..\bs\Utilities\Scripts\update_readme.py`
 
 ---
 
-*Last updated: 2026-12-04 · Vault: 376 anime · 184 refs · 19 pending*
+*Last updated: 2026-12-23 · Vault: 377 anime · 184 refs · 19 pending*

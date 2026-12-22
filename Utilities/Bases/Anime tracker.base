@@ -5,13 +5,16 @@ filters:
   and:
     - file.path.startsWith("Anime")
 views:
-  - type: list
+  - type: table
     name: Full list
     order:
       - file.name
     sort: []
     markers: number
     indentProperties: false
+    titleProperty: file.name
+    newView: false
+    minimumColumns: two
   - type: cards
     name: Hall of Fame
     order:
@@ -33,6 +36,11 @@ views:
       - property: Rating
         direction: ASC
     image: note.Cover
+    titleProperty: file.name
+    newView: false
+    imageProperty: note.Cover
+    imageFormat: poster
+    minimumColumns: one
   - type: table
     name: Searcher
     order:

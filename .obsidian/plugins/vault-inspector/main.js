@@ -4127,6 +4127,7 @@ var DEFAULT_SETTINGS = {
   ignoredProperties: [],
   automaticScanIntervalHours: 0,
   automaticScanNetworkChecks: false,
+  exportAfterScan: false,
   reportFolderPath: "Vault Inspector Reports"
 };
 
@@ -4505,11 +4506,23 @@ var InspectorSettingTab = class extends import_obsidian7.PluginSettingTab {
         items: [
           {
             name: "Report folder",
-            desc: "Folder for exported Markdown reports.",
+            desc: "Destination for Markdown reports saved by the export report command or by automatic export.",
             render: (setting) => {
               setting.addText(
                 (text3) => text3.setValue(this.plugin.settings.reportFolderPath).setPlaceholder("Inspector reports").onChange(async (value) => {
                   this.plugin.settings.reportFolderPath = value.trim() || "Inspector reports";
+                  await this.plugin.saveSettings();
+                })
+              );
+            }
+          },
+          {
+            name: "Export after scan",
+            desc: "Save a Markdown report after each successful manual scan. Reports over 1 MiB are saved as summaries.",
+            render: (setting) => {
+              setting.addToggle(
+                (toggle) => toggle.setValue(this.plugin.settings.exportAfterScan).onChange(async (value) => {
+                  this.plugin.settings.exportAfterScan = value;
                   await this.plugin.saveSettings();
                 })
               );
@@ -10816,7 +10829,10 @@ var VaultInspectorPlugin = class extends import_obsidian10.Plugin {
   scanAndRender(view) {
     return this.enqueueOperation(async () => {
       view.setOperationOutcomes([]);
-      await this.performScanAndRender(view);
+      const result = await this.performScanAndRender(view);
+      if (result && this.settings.exportAfterScan) {
+        await this.exportScanResult(result, true);
+      }
     });
   }
   enqueueOperation(operation) {
@@ -10847,6 +10863,7 @@ var VaultInspectorPlugin = class extends import_obsidian10.Plugin {
         `Scan completed, but the comparison snapshot could not be saved: ${outcome.persistWarning}`
       );
     }
+    return outcome.result;
   }
   scanDeps() {
     return {
@@ -10882,18 +10899,21 @@ var VaultInspectorPlugin = class extends import_obsidian10.Plugin {
     var _a;
     const leaves = this.app.workspace.getLeavesOfType(VIEW_TYPE_INSPECTOR);
     const view = (_a = leaves[0]) == null ? void 0 : _a.view;
-    if (!view || !view.hasResult()) {
+    const result = view == null ? void 0 : view.getResult();
+    if (!result) {
       new import_obsidian10.Notice("Run a scan first before exporting.");
       return;
     }
+    await this.exportScanResult(result);
+  }
+  async exportScanResult(result, automatic = false) {
     try {
-      const result = view.getResult();
       const fullReport = generateMarkdownReport(result);
       const preflight = getReportExportPreflight(fullReport);
       let report = fullReport;
       let exportKind = "Report";
       if (preflight.requiresConfirmation) {
-        const decision = await showLargeReportWarningModal(this.app, {
+        const decision = automatic ? "summary" : await showLargeReportWarningModal(this.app, {
           reportBytes: preflight.byteLength,
           thresholdBytes: MAX_SAFE_VAULT_REPORT_BYTES,
           findingCount: result.issues.length
@@ -10904,18 +10924,30 @@ var VaultInspectorPlugin = class extends import_obsidian10.Plugin {
           exportKind = "Summary";
         }
       }
-      const folder = this.settings.reportFolderPath;
-      const timestamp = (/* @__PURE__ */ new Date()).toISOString().replace(/[:.]/g, "-").slice(0, 19);
-      const filename = `Vault Inspector ${exportKind} ${timestamp}.md`;
-      const filepath = `${folder}/${filename}`;
-      if (!this.app.vault.getAbstractFileByPath(folder)) {
-        await this.app.vault.createFolder(folder);
+      const write = () => this.writeReport(report, exportKind);
+      if (automatic) {
+        await write();
+      } else {
+        await this.enqueueOperation(write);
       }
-      await this.app.vault.create(filepath, report);
-      new import_obsidian10.Notice(`${exportKind} exported to ${filepath}`);
     } catch (error) {
       new import_obsidian10.Notice(`Report export failed: ${errorMessage3(error)}`);
     }
+  }
+  async writeReport(report, kind) {
+    const { vault } = this.app;
+    const folder = this.settings.reportFolderPath;
+    if (!vault.getAbstractFileByPath(folder)) {
+      await vault.createFolder(folder);
+    }
+    const timestamp = (/* @__PURE__ */ new Date()).toISOString().replace(/[:.]/g, "-").slice(0, 19);
+    const pathWithoutExtension = `${folder}/Vault Inspector ${kind} ${timestamp}`;
+    let filepath = `${pathWithoutExtension}.md`;
+    for (let suffix = 2; vault.getAbstractFileByPath(filepath); suffix++) {
+      filepath = `${pathWithoutExtension} (${suffix}).md`;
+    }
+    await vault.create(filepath, report);
+    new import_obsidian10.Notice(`${kind} exported to ${filepath}`);
   }
 };
 function getAffectedIssuePaths(issue) {
