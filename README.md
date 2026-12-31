@@ -23,7 +23,7 @@ AniVault is a local-first Obsidian vault for tracking watched anime. Every entry
 
 ## 📊 Collection Stats
 
-> Snapshot as of `2026-12-30`. Live counts: open `Utilities/Bases/Anime tracker.base` or run `vault-inspector`.
+> Snapshot as of `2026-12-31`. Live counts: open `Utilities/Bases/Anime tracker.base` or run `vault-inspector`.
 
 | Category | Count | Notes |
 |----------|-------|-------|
@@ -126,4 +126,4 @@ Stats are auto-maintained: run `python ..\bs\Utilities\Scripts\update_readme.py`
 
 ---
 
-*Last updated: 2026-12-30 · Vault: 377 anime · 184 refs · 19 pending*
+*Last updated: 2026-12-31 · Vault: 377 anime · 184 refs · 19 pending*
